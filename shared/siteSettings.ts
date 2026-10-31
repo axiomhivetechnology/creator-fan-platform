@@ -16,12 +16,12 @@ export type SiteSettingsInput = z.infer<typeof siteSettingsInputSchema>;
 
 export const defaultSiteSettings: SiteSettingsInput = {
   brandName: "Creator Hub",
-  attributionLine: "Developing · designed by AXIOM-HIVE TECHNOLOGY",
-  heroEyebrow: "Private creative membership",
-  heroTitle: "Enter the",
-  heroAccent: "inner circle.",
-  heroCopy: "A considered place for independent creators to host live rooms, share paid work, and connect with members through clear, intentional access.",
-  membershipLabel: "Private creative membership",
+  attributionLine: "Created by Kaden McCullen · research and code support by AXIOM-HIVE TECHNOLOGY",
+  heroEyebrow: "Paid membership for verified adult creators and fans",
+  heroTitle: "Join the",
+  heroAccent: "creator network.",
+  heroCopy: "A paid membership platform where verified adult creators share work, host live events, and connect with members under clear access rules.",
+  membershipLabel: "Paid membership for verified adult creators and fans",
   showEarlyCircle: true,
   showSafetyPanel: true,
 };

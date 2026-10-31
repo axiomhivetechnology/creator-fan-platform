@@ -44,6 +44,22 @@ export const appRouter = router({
     }),
   }),
 
+  network: router({
+    creatorProfile: protectedProcedure.input(z.object({ handle: z.string().trim().min(3).max(64) })).query(async ({ ctx, input }) => {
+      const premiumStatus = await db.getPremiumAccessStatus(ctx.user.id);
+      if (!canEnterPremiumNetwork(ctx.user, premiumStatus)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "An active Premium Access membership is required to view creator profiles." });
+      }
+      const creator = await db.getApprovedCreatorProfileByHandle(input.handle);
+      if (!creator) throw new TRPCError({ code: "NOT_FOUND", message: "This creator profile is not available." });
+      const [offers, posts] = await Promise.all([
+        db.listActiveCreatorOffers(creator.id),
+        db.listPublishedCreatorPosts(creator.id),
+      ]);
+      return { creator, offers, posts };
+    }),
+  }),
+
   monetization: router({
     catalog: publicProcedure.query(() => ({
       platformFeePolicy: "0.00",

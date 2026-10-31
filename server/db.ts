@@ -513,6 +513,51 @@ export async function getCreatorProfileById(creatorId: number) {
   return creator;
 }
 
+export async function getApprovedCreatorProfileByHandle(handle: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const [creator] = await db
+    .select()
+    .from(creatorProfiles)
+    .where(and(eq(creatorProfiles.handle, handle), eq(creatorProfiles.approvalStatus, "approved"), eq(creatorProfiles.isDiscoverable, true)))
+    .limit(1);
+  return creator;
+}
+
+export async function listActiveCreatorOffers(creatorId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select({
+      id: products.id,
+      productType: products.productType,
+      title: products.title,
+      description: products.description,
+      price: products.price,
+      currency: products.currency,
+    })
+    .from(products)
+    .where(and(eq(products.creatorId, creatorId), eq(products.status, "active")))
+    .orderBy(asc(products.createdAt));
+}
+
+export async function listPublishedCreatorPosts(creatorId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select({
+      id: posts.id,
+      title: posts.title,
+      body: posts.body,
+      accessType: posts.accessType,
+      ppvPrice: posts.ppvPrice,
+      publishedAt: posts.publishedAt,
+    })
+    .from(posts)
+    .where(and(eq(posts.creatorId, creatorId), eq(posts.publicationStatus, "published")))
+    .orderBy(desc(posts.publishedAt), desc(posts.createdAt));
+}
+
 export async function getActiveProduct(productId: number) {
   const db = await getDb();
   if (!db) return undefined;
